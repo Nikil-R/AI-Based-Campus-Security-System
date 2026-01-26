@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            background: #fff;
+        }
+        img { max-width: 100%; }
+        h1, h2, h3 { color: #2c3e50; margin-top: 1.5em; }
+        h1 { border-bottom: 2px solid #eee; padding-bottom: 10px; font-size: 2.5em; }
+        h2 { border-bottom: 1px solid #eee; padding-bottom: 8px; font-size: 1.8em; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+        pre { background: #f6f8fa; padding: 16px; border-radius: 6px; overflow-x: auto; }
+        blockquote { border-left: 4px solid #dfe2e5; margin: 0; padding: 0 1em; color: #6a737d; }
+        table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+        th, td { border: 1px solid #dfe2e5; padding: 8px 12px; }
+        th { background: #f6f8fa; }
+        
+        .mermaid { 
+            display: flex; 
+            justify-content: center; 
+            margin: 30px 0; 
+            background: #fff;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body { padding: 0; max-width: 100%; }
+            .no-print { display: none; }
+            a { text-decoration: none; color: #000; }
+            h1, h2 { page-break-after: avoid; }
+            img, .mermaid { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div section="header" class="no-print" style="margin-bottom: 20px; padding: 10px; background: #e3f2fd; border-radius: 4px; border: 1px solid #bbdefb; color: #0d47a1;">
+        <strong> Tip:</strong> Press <kbd>Ctrl + P</kbd> (or <kbd>Cmd + P</kbd>) to save this document as a PDF. Ensure "Background graphics" is enabled in print settings if needed.
+    </div>
+    
+    <div id="content"></div>
+
+    <script>
+        const mdContent = `# 5. System Design
+
+This document provides a comprehensive technical breakdown of the **AI-Based Campus Security & Visitor Management System**. It covers the high-level architecture, data flow, object structure, user interactions, and operational sequences.
+
+---
+
+## 5.1 System Architecture
+
+The system is built on a **Distributed Client-Server Architecture** augmented with an **Edge AI** component for real-time biometric processing. It is designed to be modular, scalable, and responsive.
+
+### Architectural Layers
+
+1.  **Presentation Layer (Client-Side)**
+    *   **Web Dashboard (React.js)**: The command center for administrators. It maintains a persistent specific WebSocket connection to the server for live updates.
+    *   **Mobile App (React Native)**: A cross-platform interface for end-users (Students, Staff, Guards) to interact with the system remotely.
+
+2.  **Application Logic Layer (Server-Side)**
+    *   **Backend API (Node.js & Express)**: The central orchestrator. It exposes RESTful endpoints for CRUD operations and manages real-time event broadcasting via Socket.io. It acts as the bridge between the AI module, databases, and client interfaces.
+
+3.  **Biometric Processing Layer (Edge)**
+    *   **AI Module (Python)**: A specialized microservice running locally or on edge devices. It accesses camera hardware directly to perform resource-intensive tasks: Face Detection (SSD), Liveness Verification (EAR calculation), and Feature Extraction (dlib 128-d embeddings).
+
+4.  **Data Persistence Layer (Database)**
+    *   **MySQL (Relational)**: Stores highly structured, relational data such as User Profiles, Roles, Departments, and the 128-dimensional Face Embeddings.
+    *   **MongoDB (Document Store)**: Handles high-volume, time-series data like Entry/Exit Logs, Audit Trails, and Incident Reports, allowing for flexible schema evolution.
+
+### Architecture Diagram
+
+\`\`\`mermaid
+graph TD
+    classDef client fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef server fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef ai fill:#f3e5f5,stroke:#4a148c,stroke-width:2px;
+    classDef db fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px;
+
+    subgraph "Clients (Presentation)"
+        Web[💻 Admin Dashboard<br/>React.js]:::client
+        App[📱 Mobile App<br/>React Native]:::client
+    end
+
+    subgraph "Core Server (Logic)"
+        API[⚙️ REST API &<br/>Socket Server<br/>Node.js]:::server
+    end
+
+    subgraph "Edge Computing (Biometric)"
+        Cam((🎥 Camera)):::ai
+        Py[🧠 AI Module<br/>Python / OpenCV]:::ai
+    end
+
+    subgraph "Databases (Persistence)"
+        SQL[(🛢️ MySQL<br/>Users & Auth)]:::db
+        NoSQL[(🍃 MongoDB<br/>Logs & Alerts)]:::db
+    end
+
+    %% Data Flow
+    Cam -->|RTSP/USB Stream| Py
+    Py -->|HTTP POST<br/>(Face Data)| API
+    
+    API <-->|SQL Queries| SQL
+    API <-->|Mongoose ODM| NoSQL
+    
+    API <-->|WebSocket<br/>(Live Events)| Web
+    Web <-->|HTTP API| API
+    
+    App <-->|HTTP API| API
+\`\`\`
+
+---
+
+## 5.2 Data-Flow Diagram (DFD)
+
+The Data-Flow Diagram illustrates how information moves through the system, from input sources (Cameras, Users) to storage and output destinations.
+
+### Level 0: Context Diagram
+This high-level view shows the system as a single entity interacting with external entities.
+
+\`\`\`mermaid
+graph LR
+    User[👤 Student/Staff]
+    Admin[👮 Admin]
+    Guard[🛡️ Security Guard]
+    Cam[🎥 Camera]
+    
+    System((TODO System))
+    
+    User -->|Registration Info| System
+    User -->|Panic Alert| System
+    System -->|Entry Status| User
+    
+    Admin -->|User Mgmt| System
+    Admin -->|Visitor Approval| System
+    System -->|Live Logs| Admin
+    System -->|Analytics| Admin
+    
+    Guard -->|Scan QR| System
+    System -->|Validation Access| Guard
+    
+    Cam -->|Video Feed| System
+\`\`\`
+
+### Level 1: System Functions
+Breaking down the flow into major functional processes.
+
+\`\`\`mermaid
+graph TD
+    %% Entities
+    E_Cam[Camera]
+    E_User[User]
+    E_Admin[Admin]
+    E_Guard[Guard]
+
+    %% Processes
+    P_Auth((1.0<br/>Authentication))
+    P_Rec((2.0<br/>Face<br/>Recognition))
+    P_Log((3.0<br/>Logging &<br/>Monitoring))
+    P_Vis((4.0<br/>Visitor<br/>Management))
+    P_Alert((5.0<br/>Alert<br/>System))
+
+    %% Data Stores
+    D_Users[(Users DB)]
+    D_Logs[(Logs DB)]
+    D_Vis[(Visitors DB)]
+
+    %% Flows
+    E_User -->|Credentials| P_Auth
+    E_Admin -->|Credentials| P_Auth
+    E_Guard -->|Credentials| P_Auth
+    P_Auth <-->|Verify| D_Users
+    
+    E_Cam -->|Frame| P_Rec
+    P_Rec <-->|Fetch Embeddings| D_Users
+    P_Rec -->|Match Result| P_Log
+    
+    P_Log -->|Save Entry| D_Logs
+    P_Log -->|Push Update| E_Admin
+    
+    E_User -->|Request Visit| P_Vis
+    E_Admin -->|Approve Visit| P_Vis
+    P_Vis -->|QR Token| E_User
+    E_Guard -->|Scan QR| P_Vis
+    P_Vis <-->|Verify Token| D_Vis
+    
+    E_User -->|Panic Button| P_Alert
+    P_Alert -->|Notification| E_Admin
+    P_Alert -->|Notification| E_Guard
+\`\`\`
+
+---
+
+## 5.3 Class Diagram
+
+This diagram defines the structure of the system's data and the relationships between objects in the backend and database.
+
+\`\`\`mermaid
+classDiagram
+    %% Relationships
+    User "1" -- "0..*" Incident : reports
+    User "1" -- "0..*" Log : generates
+    Departments "1" -- "0..*" User : contains
+    Visitor "1" -- "0..*" VisitRequest : makes
+
+    class User {
+        +int id
+        +string name
+        +string email
+        +string password_hash
+        +string role
+        +json face_embedding
+        +bool is_active
+        +verifyPassword()
+        +updateProfile()
+    }
+
+    class Departments {
+        +int id
+        +string dept_name
+        +string block_location
+    }
+
+    class Log {
+        +ObjectId _id
+        +string user_id
+        +string recognized_name
+        +timestamp time_in
+        +float confidence_score
+        +string liveness_status
+    }
+
+    class Visitor {
+        +int id
+        +string name
+        +string phone
+        +string gov_id_proof
+    }
+
+    class VisitRequest {
+        +int id
+        +int visitor_id
+        +int host_id
+        +string purpose
+        +datetime scheduled_time
+        +string status
+        +string qr_token
+        +approve()
+        +reject()
+    }
+
+    class Incident {
+        +ObjectId _id
+        +int reported_by
+        +string title
+        +string description
+        +string severity
+        +string status
+        +timestamp created_at
+        +resolve()
+    }
+\`\`\`
+
+---
+
+## 5.4 Use Case Diagram
+
+This diagram captures the functional requirements from the users' perspective, identifying the actors and their interactions with system features.
+
+\`\`\`mermaid
+graph LR
+    %% Actors
+    Admin((Admin))
+    Guard((Security Guard))
+    User((Student/Staff))
+
+    subgraph "Security System"
+        %% Admin Cases
+        UC1(Manage Users)
+        UC2(View Live Dashboard)
+        UC3(Approve Visitors)
+        UC4(View Analytics)
+
+        %% User Cases
+        UC5(Face Entry)
+        UC6(View Profile)
+        UC7(Trigger Panic Alert)
+        UC8(View Entry History)
+
+        %% Guard Cases
+        UC9(Scan QR Code)
+        UC10(Receive Security Alerts)
+    end
+
+    %% Relations
+    Admin --> UC1
+    Admin --> UC2
+    Admin --> UC3
+    Admin --> UC4
+
+    User --> UC5
+    User --> UC6
+    User --> UC7
+    User --> UC8
+
+    Guard --> UC9
+    Guard --> UC10
+    Guard --> UC7
+\`\`\`
+
+---
+
+## 5.5 Sequence Diagrams
+
+Sequence diagrams detail method calls and object interactions for specific scenarios.
+
+### Scenario A: Face Recognition Entry Flow
+
+\`\`\`mermaid
+sequenceDiagram
+    participant Cam as 🎥 Camera
+    participant AI as 🧠 AI Module
+    participant DB as 🛢️ MySQL
+    participant API as ⚙️ Backend
+    participant LogDB as 🍃 MongoDB
+    participant Dash as 💻 Dashboard
+
+    loop Every Frame
+        Cam->>AI: Capture Video Frame
+        AI->>AI: Detect Face & Check Liveness
+        
+        alt Face Detected & Live
+            AI->>DB: Fetch All Embeddings
+            DB-->>AI: Return Embeddings
+            AI->>AI: Compare & Identify User
+            
+            AI->>API: POST /api/logs/entry (User Data)
+            activate API
+            API->>LogDB: Save Log Entry
+            API->>Dash: emit("new-log", data)
+            deactivate API
+            Dash-->>Dash: Update Table Row
+        end
+    end
+\`\`\`
+
+### Scenario B: Visitor QR Verification
+
+\`\`\`mermaid
+sequenceDiagram
+    participant Vis as 👤 Visitor
+    participant GuardApp as 📱 Guard App
+    participant API as ⚙️ Backend
+    participant DB as 🛢️ MySQL
+    
+    Vis->>GuardApp: Shows QR Code
+    GuardApp->>GuardApp: Scans QR Code
+    GuardApp->>API: POST /api/verify-qr {token}
+    
+    activate API
+    API->>DB: Validate Token & Expiry
+    
+    alt Token Valid
+        DB-->>API: Success (Visit Details)
+        API-->>GuardApp: 200 OK (Allowed)
+        GuardApp-->>Vis: "Access Granted"
+    else Token Invalid/Expired
+        DB-->>API: Fail
+        API-->>GuardApp: 403 Forbidden
+        GuardApp-->>Vis: "Access Denied"
+    end
+    deactivate API
+\`\`\`
+`;
+
+        // Configure mermaid
+        mermaid.initialize({ startOnLoad: false, theme: 'default' });
+
+        // Custom renderer to handle mermaid code blocks
+        const renderer = new marked.Renderer();
+        const originalCode = renderer.code.bind(renderer);
+
+        renderer.code = (code, language) => {
+            if (language === 'mermaid') {
+                return `<div class="mermaid">${code}</div>`;
+            }
+            return originalCode(code, language);
+        };
+
+        marked.setOptions({ renderer: renderer });
+
+        // Render Markdown
+        document.getElementById('content').innerHTML = marked.parse(mdContent);
+
+        // Render Mermaid diagrams
+        mermaid.run();
+    </script>
+</body>
+</html>
+    
