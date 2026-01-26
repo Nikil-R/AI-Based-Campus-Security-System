@@ -1,0 +1,522 @@
+/* Help Component - Modern Dark Command Center Theme */
+
+/* Main Container */
+.help-container {
+  height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  background: linear-gradient(135deg, #0a0e1a 0%, #0f1419 50%, #0a0e1a 100%);
+  padding: 32px 48px !important;
+  margin: 0 !important;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  margin-left: 80px !important;
+  width: calc(100% - 80px) !important;
+}
+
+/* Animated Background Grid Pattern */
+.help-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 80px;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Content Wrapper */
+.help-container > * {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Main Header */
+.help-container h2 {
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 48px !important;
+  text-align: center;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.help-container h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 4px;
+  background: linear-gradient(90deg, #ef4444, #dc2626, #b91c1c);
+  border-radius: 2px;
+}
+
+/* Panic Section */
+.panic-section {
+  text-align: center;
+  margin-bottom: 48px !important;
+  padding: 48px 32px;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.1) 100%);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.2);
+  animation: slideInDown 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Emergency Button */
+.panic-section button {
+  width: 280px;
+  height: 280px;
+  padding: 0 !important;
+  font-size: 32px !important;
+  font-weight: 900;
+  color: #ffffff;
+  background: radial-gradient(circle, #dc2626 0%, #b91c1c 50%, #991b1b 100%);
+  border: 6px solid #ef4444 !important;
+  border-radius: 50% !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow:
+    0 0 0 0 rgba(239, 68, 68, 0.4),
+    0 12px 40px rgba(239, 68, 68, 0.5),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  animation: emergencyPulse 2s ease-in-out infinite;
+}
+
+@keyframes emergencyPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 0 rgba(239, 68, 68, 0.4),
+      0 12px 40px rgba(239, 68, 68, 0.5),
+      inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow:
+      0 0 0 20px rgba(239, 68, 68, 0),
+      0 16px 48px rgba(239, 68, 68, 0.6),
+      inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+    transform: scale(1.05);
+  }
+}
+
+.panic-section button:hover {
+  background: radial-gradient(circle, #b91c1c 0%, #991b1b 50%, #7f1d1d 100%);
+  border-color: #dc2626 !important;
+  transform: scale(1.1) !important;
+  box-shadow:
+    0 0 0 30px rgba(239, 68, 68, 0),
+    0 20px 60px rgba(239, 68, 68, 0.7),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+  animation: none;
+}
+
+.panic-section button:active {
+  transform: scale(0.95) !important;
+  box-shadow:
+    0 0 0 0 rgba(239, 68, 68, 0),
+    0 8px 32px rgba(239, 68, 68, 0.5),
+    inset 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.panic-section button:disabled {
+  background: radial-gradient(circle, #475569 0%, #334155 50%, #1e293b 100%);
+  border-color: #64748b !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+  animation: none;
+  transform: scale(1) !important;
+}
+
+/* Emergency Button Glow Ring */
+.panic-section button::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  right: -12px;
+  bottom: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.3) 0%, transparent 70%);
+  z-index: -1;
+  animation: glowRing 2s ease-in-out infinite;
+}
+
+@keyframes glowRing {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Panic Details Textarea */
+.panic-section textarea {
+  width: 100% !important;
+  max-width: 600px;
+  padding: 16px 20px !important;
+  margin-top: 32px !important;
+  font-size: 15px;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.8) !important;
+  border: 2px solid #1e293b !important;
+  border-radius: 12px !important;
+  outline: none;
+  transition: all 0.3s ease;
+  min-height: 100px;
+  resize: vertical;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.panic-section textarea::placeholder {
+  color: #64748b;
+}
+
+.panic-section textarea:hover {
+  border-color: #334155 !important;
+  background: rgba(26, 35, 53, 0.8) !important;
+}
+
+.panic-section textarea:focus {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+  background: rgba(30, 41, 59, 0.9) !important;
+}
+
+/* Section Cards */
+.faq-section,
+.contact-section,
+.system-info {
+  padding: 32px;
+  margin-bottom: 24px !important;
+  background: rgba(20, 27, 45, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  border: 2px solid #1e293b;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+  animation: slideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.faq-section {
+  animation-delay: 0.1s;
+}
+
+.contact-section {
+  animation-delay: 0.2s;
+}
+
+.system-info {
+  animation-delay: 0.3s;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq-section:hover,
+.contact-section:hover,
+.system-info:hover {
+  border-color: #334155;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  transform: translateY(-4px);
+}
+
+/* Section Headers */
+.help-container h3 {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px !important;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #ffffff 0%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.help-container h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  border-radius: 2px;
+}
+
+/* FAQ List */
+.help-container ul {
+  list-style: none !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.help-container li {
+  padding: 16px 20px;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 10px;
+  border-left: 4px solid #3b82f6;
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+.help-container li:hover {
+  background: rgba(30, 41, 59, 0.6);
+  border-left-color: #60a5fa;
+  transform: translateX(8px);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.1);
+}
+
+.help-container li::before {
+  content: '❓';
+  margin-right: 12px;
+  font-size: 18px;
+}
+
+/* Contact Section Paragraphs */
+.contact-section p {
+  padding: 16px 20px;
+  margin-bottom: 12px !important;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 10px;
+  border-left: 4px solid #10b981;
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+.contact-section p:hover {
+  background: rgba(30, 41, 59, 0.6);
+  border-left-color: #34d399;
+  transform: translateX(8px);
+}
+
+.contact-section p::before {
+  content: '📞 ';
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.contact-section p:last-child::before {
+  content: '💻 ';
+}
+
+/* System Info Paragraphs */
+.system-info p {
+  padding: 16px 20px;
+  margin-bottom: 12px !important;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 10px;
+  border-left: 4px solid #8b5cf6;
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+.system-info p:hover {
+  background: rgba(30, 41, 59, 0.6);
+  border-left-color: #a78bfa;
+  transform: translateX(8px);
+}
+
+/* Custom Scrollbar */
+.help-container::-webkit-scrollbar {
+  width: 10px;
+}
+
+.help-container::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 5px;
+}
+
+.help-container::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 5px;
+}
+
+.help-container::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+  .help-container {
+    padding: 28px 32px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .help-container {
+    padding: 24px 24px !important;
+  }
+
+  .help-container h2 {
+    font-size: 32px;
+  }
+
+  .panic-section button {
+    width: 240px;
+    height: 240px;
+    font-size: 28px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .help-container {
+    padding: 20px 16px !important;
+  }
+
+  .help-container h2 {
+    font-size: 28px;
+    margin-bottom: 40px !important;
+  }
+
+  .help-container h3 {
+    font-size: 22px;
+  }
+
+  .panic-section {
+    padding: 32px 24px;
+  }
+
+  .panic-section button {
+    width: 200px;
+    height: 200px;
+    font-size: 24px !important;
+    border-width: 4px !important;
+  }
+
+  .faq-section,
+  .contact-section,
+  .system-info {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .help-container {
+    padding: 16px 12px !important;
+  }
+
+  .help-container h2 {
+    font-size: 24px;
+  }
+
+  .help-container h3 {
+    font-size: 20px;
+  }
+
+  .panic-section {
+    padding: 24px 16px;
+  }
+
+  .panic-section button {
+    width: 180px;
+    height: 180px;
+    font-size: 20px !important;
+  }
+
+  .faq-section,
+  .contact-section,
+  .system-info {
+    padding: 20px;
+  }
+
+  .help-container li,
+  .contact-section p,
+  .system-info p {
+    font-size: 14px;
+    padding: 14px 16px;
+  }
+}
+
+/* Animation on Page Load */
+.help-container {
+  animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Emergency Alert Badge */
+.emergency-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  margin-bottom: 16px;
+  animation: emergencyFlash 1.5s ease-in-out infinite;
+}
+
+@keyframes emergencyFlash {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}

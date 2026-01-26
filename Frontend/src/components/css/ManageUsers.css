@@ -1,0 +1,459 @@
+/* ManageUsers Component - Modern Dark Command Center Theme */
+
+/* Main Container */
+.manage-users {
+  height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  background: linear-gradient(135deg, #0a0e1a 0%, #0f1419 50%, #0a0e1a 100%);
+  padding: 32px 48px !important;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin-left: 80px;
+  width: calc(100% - 80px);
+}
+
+/* Animated Background Grid Pattern */
+.manage-users::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 80px;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Content Above Background */
+.manage-users > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.manage-users h2 {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 32px !important;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  padding-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.manage-users h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6);
+  border-radius: 2px;
+}
+
+/* Search & Filter Controls */
+.manage-users > div:first-of-type {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px !important;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* Search Input */
+.manage-users input[type="text"][placeholder*="Search"] {
+  flex: 1;
+  min-width: 250px;
+  padding: 14px 20px !important;
+  font-size: 15px;
+  color: #e2e8f0;
+  background: rgba(20, 27, 45, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid #1e293b !important;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s ease;
+  margin: 0 !important;
+}
+
+.manage-users input[type="text"][placeholder*="Search"]::placeholder {
+  color: #64748b;
+}
+
+.manage-users input[type="text"][placeholder*="Search"]:focus {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* Filter Select Dropdown */
+.manage-users select {
+  padding: 14px 20px !important;
+  font-size: 15px;
+  color: #e2e8f0;
+  background: rgba(20, 27, 45, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid #1e293b !important;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  margin: 0 !important;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='14' height='9' viewBox='0 0 14 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 48px !important;
+}
+
+.manage-users select:hover {
+  border-color: #334155 !important;
+  background-color: rgba(26, 35, 53, 0.8);
+}
+
+.manage-users select:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.manage-users select option {
+  background: #141b2d;
+  color: #e2e8f0;
+  padding: 12px;
+}
+
+/* Export Button */
+.manage-users button {
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  white-space: nowrap;
+}
+
+.manage-users button:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+.manage-users button:active {
+  transform: translateY(0);
+}
+
+/* Loading/Empty State */
+.manage-users > p {
+  color: #64748b;
+  font-size: 16px;
+  padding: 80px 20px;
+  text-align: center;
+  background: rgba(20, 27, 45, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px dashed #1e293b;
+  border-radius: 16px;
+  font-weight: 500;
+}
+
+.manage-users > p::before {
+  content: '👥';
+  display: block;
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+/* Table Wrapper */
+.manage-users > table {
+  flex: 1;
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  background: rgba(20, 27, 45, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid #1e293b !important;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Table Head */
+.manage-users table thead {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.manage-users table thead th {
+  padding: 18px 20px !important;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #3b82f6 !important;
+  background: #1e293b !important;
+  white-space: nowrap;
+  border-right: 1px solid rgba(30, 41, 59, 0.5) !important;
+}
+
+.manage-users table thead th:last-child {
+  border-right: none !important;
+}
+
+/* Table Body */
+.manage-users table tbody tr {
+  background: rgba(20, 27, 45, 0.4);
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #1e293b !important;
+}
+
+.manage-users table tbody tr:hover {
+  background: rgba(30, 41, 59, 0.6);
+  transform: scale(1.005);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.1);
+}
+
+.manage-users table tbody td {
+  padding: 16px 20px !important;
+  color: #e2e8f0;
+  font-size: 15px;
+  border-right: 1px solid rgba(30, 41, 59, 0.5) !important;
+  vertical-align: middle;
+}
+
+.manage-users table tbody td:last-child {
+  border-right: none !important;
+}
+
+/* ID Column */
+.manage-users table tbody td:first-child {
+  color: #60a5fa;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+}
+
+/* Name Column - Bold */
+.manage-users table tbody td:nth-child(2) {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Role Column Styling */
+.manage-users table tbody td:nth-child(5) {
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+/* Password Column */
+.manage-users table tbody td:nth-child(6) {
+  color: #64748b;
+  font-family: 'Courier New', monospace;
+}
+
+/* Edit Mode Inputs */
+.manage-users table input[type="text"],
+.manage-users table input[type="password"] {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid #1e293b;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.manage-users table input[type="text"]:focus,
+.manage-users table input[type="password"]:focus {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.manage-users table input::placeholder {
+  color: #64748b;
+}
+
+/* Edit Mode Select */
+.manage-users table select {
+  width: 100%;
+  padding: 10px 14px !important;
+  padding-right: 36px !important;
+}
+
+/* Action Buttons in Table */
+.manage-users table td button {
+  padding: 8px 16px;
+  font-size: 13px;
+  margin-right: 8px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+/* Edit Button */
+.manage-users table td button:first-of-type {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.manage-users table td button:first-of-type:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* Delete Button */
+.manage-users table td button:last-of-type {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.manage-users table td button:last-of-type:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* Save Button (Green) */
+.manage-users table td button[onclick*="Save"] {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.manage-users table td button[onclick*="Save"]:hover {
+  background: linear-gradient(135deg, #059669, #047857) !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+/* Cancel Button (Gray) */
+.manage-users table td button[onclick*="Cancel"] {
+  background: #1e293b !important;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  box-shadow: none;
+}
+
+.manage-users table td button[onclick*="Cancel"]:hover {
+  background: #334155 !important;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+/* Row Animation */
+.manage-users table tbody tr {
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.manage-users table tbody tr:nth-child(1) { animation-delay: 0.05s; }
+.manage-users table tbody tr:nth-child(2) { animation-delay: 0.1s; }
+.manage-users table tbody tr:nth-child(3) { animation-delay: 0.15s; }
+.manage-users table tbody tr:nth-child(4) { animation-delay: 0.2s; }
+.manage-users table tbody tr:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+  .manage-users {
+    padding: 28px 32px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .manage-users {
+    padding: 24px 24px !important;
+  }
+
+  .manage-users h2 {
+    font-size: 28px;
+  }
+
+  .manage-users table thead th,
+  .manage-users table tbody td {
+    padding: 14px 16px !important;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .manage-users {
+    padding: 20px 16px !important;
+  }
+
+  .manage-users h2 {
+    font-size: 24px;
+  }
+
+  .manage-users > div:first-of-type {
+    flex-direction: column;
+  }
+
+  .manage-users input[type="text"][placeholder*="Search"],
+  .manage-users select,
+  .manage-users button {
+    width: 100%;
+  }
+
+  .manage-users table {
+    font-size: 13px;
+  }
+
+  .manage-users table thead th,
+  .manage-users table tbody td {
+    padding: 12px 14px !important;
+    font-size: 13px;
+  }
+
+  .manage-users table td button {
+    padding: 6px 12px;
+    font-size: 12px;
+    margin-right: 4px;
+  }
+}
+
+/* Animation on Page Load */
+.manage-users {
+  animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

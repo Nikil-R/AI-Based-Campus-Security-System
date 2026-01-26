@@ -1,0 +1,236 @@
+/* VisitorLogs Component - Modern Dark Command Center Theme */
+
+/* Main Container */
+.visitor-logs-container {
+    height: 100vh;
+    width: 100%;
+    max-width: 100vw;
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f1419 50%, #0a0e1a 100%);
+    padding: 32px 48px;
+    margin: 0;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    margin-left: 80px;
+    width: calc(100% - 80px);
+}
+
+/* Animated Background Grid Pattern */
+.visitor-logs-container::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 80px;
+    right: 0;
+    bottom: 0;
+    background-image:
+        linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Content Wrapper */
+.visitor-logs-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Section */
+.visitor-logs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    position: relative;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.visitor-logs-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6);
+}
+
+.visitor-logs-header h2 {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.export-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid #3b82f6;
+    color: #3b82f6;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.export-btn:hover {
+    background: rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Search and Filters */
+.logs-controls {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.search-input {
+    flex: 1;
+    background: rgba(20, 27, 45, 0.8);
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+}
+
+/* Table Design */
+.logs-table-wrapper {
+    background: rgba(20, 27, 45, 0.8);
+    backdrop-filter: blur(10px);
+    border: 2px solid #1e293b;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.logs-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.logs-table th {
+    background: rgba(30, 41, 59, 0.5);
+    padding: 18px 20px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #3b82f6;
+}
+
+.logs-table td {
+    padding: 16px 20px;
+    color: #e2e8f0;
+    font-size: 14px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.logs-table tr:last-child td {
+    border-bottom: none;
+}
+
+.logs-table tr {
+    transition: background 0.3s ease;
+    animation: slideInUp 0.4s ease backwards;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logs-table tr:hover {
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-badge.in {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-badge.out {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.visitor-id-cell {
+    font-family: 'Courier New', monospace;
+    color: #8b5cf6;
+    font-weight: 700;
+}
+
+.time-cell {
+    color: #cbd5e1;
+}
+
+.no-logs {
+    text-align: center;
+    padding: 60px;
+    color: #64748b;
+}
+
+/* Custom Scrollbar */
+.visitor-logs-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.visitor-logs-container::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.visitor-logs-container::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 4px;
+}
+
+.visitor-logs-container::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+}
